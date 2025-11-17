@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Whisk & Wonder</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff8ff;
+      color: #4b2e2e;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      background: #ffccbc;
+    }
+
+    .logo {
+      margin-right: 20px;
+    }
+
+    .logo img {
+      height: 70px;
+    }
+
+    .header-text {
+      text-align: center;
+      flex-grow: 1;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 3rem;
+      font-family: 'Cursive', sans-serif;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #afa29d;
+      padding: 10px 20px;
+      position: relative;
+    }
+
+    .nav-wrapper {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #6d4c41;
+      font-weight: bold;
+    }
+
+    .profile-cart-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .profile-icon,
+    .cart-icon {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #6d4c41;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 50px 20px;
+      background-color: #fff8f0;
+      background-image: url('https://images.unsplash.com/photo-1606857521015-fbe41b1cb0db'); 
+      background-size: cover;
+      background-position: center;
+      color: #fff8f0;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+
+    .cta {
+      background: #ffe0b2;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .cta button {
+      background: #ff7043;
+      border: none;
+      color: white;
+      padding: 15px 30px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    .latest-posts {
+      background: #fff8f0;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .latest-posts h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #4b2e2e;
+    }
+
+    .post-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .post-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      width: 220px;
+    }
+
+    .post-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .post-card p {
+      margin: 0;
+      padding: 15px;
+      font-weight: bold;
+      color: #5d4037;
+      font-size: 1rem;
+    }
+
+    #contact {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    #contact h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    #contact p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    footer {
+      background: #d7ccc8;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 9999;
+    }
+
+    /* Modal Box */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: #f8e7da;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 10000;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #4b2e2e;
+    }
+
+    .modal-close {
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #4b2e2e;
+    }
+
+    .modal-body {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-avatar {
+      width: 50px;
+      height: 50px;
+      background: #ff7043;
+      color: white;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin-right: 15px;
+    }
+
+    .modal-body p {
+      margin: 0;
+      font-size: 1rem;
+      color: #4b2e2e;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-form label {
+      font-size: 1rem;
+      color: #4b2e2e;
+      margin-bottom: 5px;
+    }
+
+    .modal-form select,
+    .modal-form input[type="text"] {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .modal-form input[type="checkbox"] {
+      margin-right: 10px;
+    }
+
+    .modal-form .checkbox-label {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-form button {
+      background: #ff7043;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    .modal-footer {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      text-align: center;
+      color: #4b2e2e;
+    }
+
+    .modal-footer a {
+      color: #ff7043;
+      text-decoration: underline;
+    }
+
+    .promo-banner {
+  background: linear-gradient(to right, #ffb6b9, #fae3d9, #bbded6, #8ac6d1);
+  color: #4b2e2e;
+  font-weight: bold;
+  text-align: center;
+  padding: 8px 15px;
+  font-size: 0.95rem;
+  animation: scrollText 15s linear infinite;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+@keyframes scrollText {
+  0% { text-indent: 100%; }
+  100% { text-indent: -100%; }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Promo Banner -->
+<div class="promo-banner">
+  🚚 Free shipping above ₹1000 · 🎁 Free Donut or Cupcake Notecard · 🎉 Add personalized message at checkout!
+</div>
+
+  <!-- Header Section -->
+  <header>
+    <div class="logo">
+      <img src="images/doguu.png" alt="Whisk & Wonder Logo">
+    </div>
+    <div class="header-text">
+      <h1>Whisk & Wonder</h1>
+      <p>Freshly Baked Magic, Delivered</p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <!-- Left side - empty for now -->
+    <div></div>
+
+    <!-- Centered Links -->
+    <div class="nav-wrapper">
+      <a href="#">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="#">Order Now</a>
+      <a href="#">Contact</a>
+    </div>
+
+    <!-- Right side - Profile + Cart -->
+    <div class="profile-cart-section">
+      <!-- Profile Icon -->
+      <div class="profile-icon" onclick="openModal()">
+        👤 Profile
+      </div>
+
+      <!-- Cart Link -->
+      <a href="cart.html" class="cart-icon">
+        <img src="images/cart.jpg" alt="Cart" height="25px"> Cart
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- Latest Posts Section -->
+  <section class="latest-posts">
+    <h2>My Favourites</h2>
+    <div class="post-grid">
+      <div class="post-card">
+        <img src="https://i.pinimg.com/736x/a6/11/f1/a611f163846d6c60394dccc97b8bbbf1.jpg"  alt="Chocolate Churro French Toast Bites">
+        <p>Chocolate Churro French Toast Bites</p>
+      </div>
+      <div class="post-card">
+        <img src="https://i.pinimg.com/736x/0e/57/23/0e5723786a8d6752f25e268b92398ce1.jpg"  alt="Classic Victoria Sandwich Cake">
+        <p>Classic Victoria Sandwich Cake</p>
+      </div>
+      <div class="post-card">
+        <img src="https://i.pinimg.com/736x/ed/14/43/ed14433a6c46cd50d4bc720994b5f267.jpg"  alt="Microwave Chocolate Pudding Cake">
+        <p>Cookies</p>
+      </div>
+      <div class="post-card">
+        <img src="https://i.pinimg.com/736x/54/1e/43/541e4347b37779d800449d29964d74a3.jpg"  alt="Perfect Chocolate Lava Cakes">
+        <p>Chocolate Lava Cake</p>
+      </div>
+      <div class="post-card">
+        <img src="https://i.pinimg.com/736x/82/57/5e/82575e14bc32f3a982f17212a99239ae.jpg"  alt="Tea Time Malai Cake">
+        <p>Tea Time Malai Cake</p>
+      </div>
+      <div class="post-card">
+        <img src="https://i.pinimg.com/736x/95/0a/0a/950a0a62dcebd0b0d9721751c7367d0e.jpg"  alt="Vanilla Cupcakes">
+        <p>Vanilla Cupcakes</p>
+      </div>
+      <div class="post-card">
+        <img src="https://i.pinimg.com/736x/02/43/6d/02436d0991b9c60710b8afbddcc8a306.jpg"  alt="Lotus Biscoff Cheesecake">
+        <p>Lotus Biscoff Cheesecake</p>
+      </div>
+      <div class="post-card">
+        <img src="https://i.pinimg.com/736x/e0/00/9a/e0009a62fde2e3fa565ee2ac2ef22f4a.jpg"  alt="Brownie Bites">
+        <p>Brownie Bites</p>
+      </div>
+    </div>
+  </section>
+
+   <!-- Hero Banner -->
+  <div class="hero">
+    <h2>Made with Love. Baked for Joy.</h2>
+  </div>
+
+  <!-- Call to Action Section -->
+  <div class="cta">
+    <h3>Order your favorite cupcakes, cookies, and more!</h3>
+    <button onclick="window.location.href='menu.html'">Explore Menu</button>
+
+  </div>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Have questions or want to place a custom order? Feel free to reach out!</p>
+    <p>Email: hello@whiskandwonder.com</p>
+    <p>Phone: +91 1234 5678</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Whisk & Wonder. All rights reserved.
+  </footer>
+
+  <!-- Modal Dialog -->
+  <div class="modal-overlay" onclick="closeModal()"></div>
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Welcome Back, Whisker!</h2>
+      <span class="modal-close" onclick="closeModal()">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="modal-body">
+        <div class="modal-avatar">W</div>
+        <p>Hello again, Whisker! Exciting offers are waiting for you.</p>
+      </div>
+    </div>
+    <form class="modal-form">
+      <label>Login with Phone</label>
+      <div style="display: flex; align-items: center;">
+        <select style="padding: 10px; font-size: 1rem; border-radius: 5px; border: 1px solid #ccc; margin-bottom: 10px;">
+          <option>+91</option>
+          <option>+1</option>
+        </select>
+        <input type="text" placeholder="Mobile number" style="flex:1; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 1rem;" />
+      </div>
+      <label class="checkbox-label">
+        <input type="checkbox" /> Send me offers and updates
+      </label>
+      <button type="submit">LOGIN</button>
+    </form>
+    <div class="modal-footer">
+      By proceeding, I agree to my data being processed as per Razorpay's <a href="#">Privacy Policy</a> and <a href="#">Terms of Use</a>.
+    </div>
+  </div>
+
+  <!-- JavaScript for Modal -->
+  <script>
+
+
+    function openModal() {
+      document.querySelector('.modal-overlay').style.display = 'block';
+      document.querySelector('.modal').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.querySelector('.modal-overlay').style.display = 'none';
+      document.querySelector('.modal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const overlay = document.querySelector('.modal-overlay');
+      if (event.target === overlay) {
+        closeModal();
+      }
+    };
+
+  </script>
+
+  <script>
+  function openMenu() {
+    document.getElementById('menu-modal').style.display = 'block';
+  }
+
+  function closeMenu() {
+    document.getElementById('menu-modal').style.display = 'none';
+  }
+
+</script>
+<script src="cart.js"></script>
+
+          
+</body>
+</html>

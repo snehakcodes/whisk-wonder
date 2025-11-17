@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cakes - Whisk & Wonder</title>
+  <style>
+    /* General Styles */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #fff8f0, #ffebee);
+      color: #4b2e2e;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      background: #ffccbc;
+    }
+
+    .logo img {
+      height: 70px;
+    }
+
+    .header-text {
+      text-align: center;
+      flex-grow: 1;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 3rem;
+      font-family: 'Cursive', sans-serif;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #afa29d;
+      padding: 10px 20px;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      gap: 20px;
+      margin: auto;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #6d4c41;
+      font-weight: bold;
+    }
+
+    .cart-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-section img {
+      height: 25px;
+    }
+
+    /* Cake Section */
+    .cakes-section {
+      padding: 60px 20px;
+      background: linear-gradient(to right, #ffe0b2, #fff8e1);
+      text-align: center;
+    }
+
+    .cakes-section h2 {
+      font-size: 2.5rem;
+      color: #4b2e2e;
+      margin-bottom: 30px;
+    }
+
+    .cake-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .cake-card {
+      border: 2px dashed #c9b1a5;
+      border-radius: 15px;
+      padding: 15px;
+      background-color: #fffdfc;
+      transition: transform 0.3s ease;
+    }
+
+    .cake-card:hover {
+      transform: scale(1.03);
+    }
+
+    .cake-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .cake-card h3 {
+      font-size: 1.2rem;
+      margin: 5px 0;
+    }
+
+    .cake-card p {
+      font-weight: bold;
+      margin: 5px 0;
+    }
+
+    .stars {
+      color: #ffcc33;
+      margin-bottom: 10px;
+    }
+
+    .add-to-cart {
+      padding: 8px 16px;
+      border-radius: 25px;
+      background-color: #e1c1f7;
+      color: #4b2e2e;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .add-to-cart:hover {
+      background-color: #d299f7;
+    }
+
+    /* Footer */
+    footer {
+      background: #d7ccc8;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* Cart Drawer */
+    .cart-drawer {
+      position: fixed;
+      right: -400px;
+      top: 0;
+      width: 300px;
+      height: 100%;
+      background: #fff6f6;
+      border-left: 2px solid #ff90b3;
+      box-shadow: -3px 0 10px rgba(0,0,0,0.2);
+      transition: right 0.4s ease;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .cart-drawer.show {
+      right: 0;
+    }
+
+    .cart-drawer h2 {
+      font-size: 1.5rem;
+      color: #7b3f61;
+    }
+
+    .cart-items p {
+      margin: 10px 0;
+      color: #333;
+    }
+
+    .cart-subtotal {
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="images/doguu.png" alt="Whisk & Wonder Logo">
+    </div>
+    <div class="header-text">
+      <h1>Whisk & Wonder</h1>
+      <p>Freshly Baked Magic, Delivered</p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <div></div>
+    <div class="nav-wrapper">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="order.html">Order Now</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="cart-section">
+      <a href="#" onclick="showCart()">
+        <img src="images/cart.jpg" alt="Cart"> Cart
+      </a>
+    </div>
+  </nav>
+
+  <!-- Cakes Section -->
+  <section class="cakes-section">
+    <h2>Dessert Cakes</h2>
+    <div class="cake-grid">
+      <!-- Cake 1 -->
+      <div class="cake-card">
+        <img src="https://i.pinimg.com/736x/fc/e5/f0/fce5f0c8c041011750889ebb404ff8f8.jpg"  alt="Red Velvet Cake">
+        <h3>Red Velvet Cake</h3>
+        <p>Rs. 395.00</p>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <button class="add-to-cart" onclick="addToCart({ name: 'Red Velvet Cake', price: 395, image: 'https://i.pinimg.com/736x/fc/e5/f0/fce5f0c8c041011750889ebb404ff8f8.jpg'  }); showCart();">
+          ADD TO CART
+        </button>
+      </div>
+
+      <!-- Cake 2 -->
+      <div class="cake-card">
+        <img src="https://i.pinimg.com/736x/10/ea/b2/10eab210b6d2a5c77d798bc5c45c209f.jpg"  alt="Chocolate Fudge Cake">
+        <h3>Chocolate Fudge Cake</h3>
+        <p>Rs. 425.00</p>
+        <div class="stars">⭐⭐⭐⭐☆</div>
+        <button class="add-to-cart" onclick="addToCart({ name: 'Chocolate Fudge Cake', price: 425, image: 'https://i.pinimg.com/736x/10/ea/b2/10eab210b6d2a5c77d798bc5c45c209f.jpg'  }); showCart();">
+          ADD TO CART
+        </button>
+      </div>
+
+      <!-- Cake 3 -->
+      <div class="cake-card">
+        <img src="https://i.pinimg.com/736x/5c/6b/f0/5c6bf0c662a4d472d63ca0c2f3f8d443.jpg"  alt="Tiramisu Cake">
+        <h3>Tiramisu Cake</h3>
+        <p>Rs. 480.00</p>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <button class="add-to-cart" onclick="addToCart({ name: 'Tiramisu Cake', price: 480, image: 'https://i.pinimg.com/736x/5c/6b/f0/5c6bf0c662a4d472d63ca0c2f3f8d443.jpg'  }); showCart();">
+          ADD TO CART
+        </button>
+      </div>
+
+      <!-- Cake 4 -->
+      <div class="cake-card">
+        <img src="https://i.pinimg.com/736x/ba/3b/4c/ba3b4c3f930010565b0904ae75fd9c7b.jpg"  alt="Classic Vanilla Cake">
+        <h3>Classic Vanilla Cake</h3>
+        <p>Rs. 350.00</p>
+        <div class="stars">⭐⭐⭐⭐</div>
+        <button class="add-to-cart" onclick="addToCart({ name: 'Classic Vanilla Cake', price: 350, image: 'https://i.pinimg.com/736x/ba/3b/4c/ba3b4c3f930010565b0904ae75fd9c7b.jpg'  }); showCart();">
+          ADD TO CART
+        </button>
+      </div>
+
+      <!-- Cake 5 -->
+      <div class="cake-card">
+        <img src="https://i.pinimg.com/736x/6f/bf/d4/6fbfd4d0d4ec8ad103820cb6912fdf47.jpg"  alt="Black Forest Cake">
+        <h3>Black Forest Cake</h3>
+        <p>Rs. 480.00</p>
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <button class="add-to-cart" onclick="addToCart({ name: 'Black Forest Cake', price: 480, image: 'https://i.pinimg.com/736x/6f/bf/d4/6fbfd4d0d4ec8ad103820cb6912fdf47.jpg'  }); showCart();">
+          ADD TO CART
+        </button>
+      </div>
+
+      <!-- Cake 6 -->
+      <div class="cake-card">
+        <img src="https://i.pinimg.com/736x/8e/df/50/8edf50988ef43df44dd1e45c0b2d9b63.jpg"  alt="Coconut Pineapple Cake">
+        <h3>Coconut Pineapple Cake</h3>
+        <p>Rs. 350.00</p>
+        <div class="stars">⭐⭐⭐⭐</div>
+        <button class="add-to-cart" onclick="addToCart({ name: 'Coconut Pineapple Cake', price: 350, image: 'https://i.pinimg.com/736x/8e/df/50/8edf50988ef43df44dd1e45c0b2d9b63.jpg'  }); showCart();">
+          ADD TO CART
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Whisk & Wonder. All rights reserved.
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer">
+    <h2>Your Cart</h2>
+    <div class="cart-items"></div>
+    <p class="cart-subtotal">Subtotal: ₹0</p>
+    <button onclick="window.location.href='cart.html'">Go to Full Cart</button>
+  </div>
+
+  <script src="cart.js"></script>
+</body>
+</html>

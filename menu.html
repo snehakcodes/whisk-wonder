@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Whisk & Wonder - Menu</title>
+
+  <style>
+    /* General Styles */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+     background: linear-gradient(to right, #ffccbc, #ffe0b2);
+      color: #4b2e2e;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      background: #ffccbc;
+    }
+
+    .logo {
+      margin-right: 20px;
+    }
+
+    .logo img {
+      height: 70px;
+    }
+
+    .header-text {
+      text-align: center;
+      flex-grow: 1;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 3rem;
+      font-family: 'Cursive', sans-serif;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #afa29d; /* Same as cart logo background */
+      padding: 10px 20px;
+      position: relative;
+    }
+
+    .nav-wrapper {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #6d4c41;
+      font-weight: bold;
+    }
+
+    .cart-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Menu Section */
+    #menu {
+      padding: 60px 20px;
+      background: linear-gradient(to right, #ffccbc, #ffe0b2); /* Gradient matching the theme */
+      text-align: center;
+    }
+
+    #menu h2 {
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: #4b2e2e;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .menu-column {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .menu-column h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #4b2e2e;
+    }
+
+    .menu-column li {
+      margin-bottom: 5px;
+    }
+
+    .menu-column a {
+      text-decoration: none;
+      color: #4b2e2e;
+      transition: color 0.3s ease;
+    }
+
+    .menu-column a:hover {
+      color: #ff7043; /* Highlight color */
+    }
+
+    /* Footer */
+    footer {
+      background: #d7ccc8;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.9rem;
+    }
+  .menu-preview-center {
+  display: flex;
+  justify-content: center;
+  gap: 140px;
+  background: linear-gradient(to right, #ffccbc, #ffe0b2);
+  margin-bottom: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.preview-card {
+  position: relative;
+  width: 150px;
+  height: 170px;
+  clip-path:polygon()
+  overflow:hidden;
+  
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.preview-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-card a {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: #4b2e2e;
+  font-weight: bold;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.preview-card:hover a {
+  opacity: 1;
+}
+
+.preview-card:hover {
+  transform: scale(1.05);
+}
+
+
+  </style>
+
+  
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="logo">
+      <img src="images/doguu.png" alt="Whisk & Wonder Logo">
+    </div>
+    <div class="header-text">
+      <h1>Whisk & Wonder</h1>
+      <p>Freshly Baked Magic, Delivered</p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <!-- Left side - empty for now -->
+    <div></div>
+
+    <!-- Centered Links -->
+    <div class="nav-wrapper">
+      <a href="index.html">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#order">Order Now</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <!-- Right side - Cart -->
+    <div class="cart-section">
+      <a href="cart.html">
+        <img src="images/cart.jpg" alt="Cart" height="25px"> Cart
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- Menu Section -->
+  <section id="menu">
+    <h2>Our Menu</h2>
+    
+      <!-- Centered Image Menu Options -->
+<div class="menu-preview-center">
+  <div class="preview-card">
+    <img src="https://i.pinimg.com/736x/ac/18/20/ac18204a6e7f3f435f474bf9c4443593.jpg" alt="Cakes">
+    <a href="#cakes">Explore New Items</a>
+  </div>
+  <div class="preview-card">
+    <img src="https://i.pinimg.com/736x/43/41/88/4341880fdc5a951d3e6b74eadc2c1b0b.jpg" alt="Cakes">
+    <a href="cakes.html">Explore Cakes</a>
+  </div>
+  <div class="preview-card">
+    <img src="https://i.pinimg.com/736x/72/e9/25/72e9252ca639e4d919bf8a692113cfb2.jpg" alt="Cookies">
+    <a href="#cookies">Explore Cookies</a>
+  </div>
+  <div class="preview-card">
+    <img src="https://i.pinimg.com/736x/5a/e0/df/5ae0df799e31625fbc62459a9b1a43ef.jpg" alt="Cupcakes">
+    <a href="#cupcakes">Explore Cupcakes</a>
+  </div>
+</div>
+
+<div class="menu-grid">
+
+      <!-- Column 1 -->
+      <div class="menu-column">
+        <h3>NEW</h3>
+        <ul>
+          <li><a href="#">French churros</a></li>
+          <li><a href="#">Brokies</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="menu-column">
+        <h3>CAKES</h3>
+        <ul>
+          <a href="#">ALL</a>
+          <li><a href="#">Classic White Forest Cake</a></li>
+          <li><a href="#">Classic Vanilla Sponge Cake   </a></li>
+          <li><a href="#">Chocolate Fudge Layer Cake</a></li>
+          <li><a href="#">Red Velvet Cake with Cream Cheese Frosting</a></li>
+          <li><a href="#">Carrot Cake with Walnut Crunch</a></li>
+          <li><a href="#">Black Forest Cake</a></li>
+          <li><a href="#">Coconut Pineapple Dream Cake</a></li>
+          <li><a href="#">Banana Nutella Cake</a></li>
+          <li><a href="#">Tiramisu Cake</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="menu-column">
+        <h3>COOKIES</h3>
+        <ul>
+          <a href="#">ALL</a>
+          <li><a href="#">Chocolate Chip Cookies</a></li>
+          <li><a href="#">Oatmeal Raisin Cookies</a></li>
+          <li><a href="#">
+Macarons (Assorted Flavors)</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4 -->
+      <div class="menu-column">
+        <h3>Cupcakes</h3>
+        <ul>
+          <a href="#">ALL</a>
+          <li><a href="#">Vanilla Cupcakes</a></li>
+          <li><a href="#">Chocolate Cupcakes</a></li>
+          <li><a href="#">Blueberry Cupcakes</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Order Section -->
+  <section id="order">
+    <h2>Order Now</h2>
+    <p>Place your order online and get your favorite treats delivered straight to your door!</p>
+    <button>View Full Menu</button>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Have questions or want to place a custom order? Feel free to reach out!</p>
+    <p>Email: hello@whiskandwonder.com</p>
+    <p>Phone: +91 1234 5678</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Whisk & Wonder. All rights reserved.
+  </footer>
+
+</body>
+</html>

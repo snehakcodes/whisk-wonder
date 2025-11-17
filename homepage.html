@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Whisk & Wonder</title>
+  <style>
+    /* Enable smooth scrolling */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff8ff;
+      color: #4b2e2e;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      background: #ffccbc;
+    }
+
+    .logo {
+      margin-right: 20px;
+    }
+
+    .logo img {
+      height: 70px;
+    }
+
+    .header-text {
+      text-align: center;
+      flex-grow: 1;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 3rem;
+      font-family: 'Cursive', sans-serif;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #afa29d;
+      padding: 10px 20px;
+      position: relative;
+    }
+
+    .nav-wrapper {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #6d4c41;
+      font-weight: bold;
+    }
+
+    .cart-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Hero Banner - Home Section */
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background-image: url('https://images.unsplash.com/photo-1606857521015-fbe41b1cb0db'); 
+      background-size: cover;
+      background-position: center;
+      color: white;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      z-index: 2;
+      position: relative;
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+    }
+
+    /* Menu Section */
+    #menu {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    #menu h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    #menu p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    /* Order Now Section */
+    #order {
+      padding: 60px 20px;
+      background-color: #fff8f0;
+      text-align: center;
+    }
+
+    #order h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    #order p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    #order button {
+      background: #ff7043;
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    /* Contact Section */
+    #contact {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    #contact h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    #contact p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    /* Latest Posts Section */
+    .latest-posts {
+      background: #fff8f0;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .latest-posts h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #4b2e2e;
+    }
+
+    .post-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .post-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      width: 220px;
+    }
+
+    .post-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .post-card p {
+      margin: 0;
+      padding: 15px;
+      font-weight: bold;
+      color: #5d4037;
+      font-size: 1rem;
+    }
+
+    footer {
+      background: #d7ccc8;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="logo">
+      <img src="images/doguu.png" alt="Whisk & Wonder Logo">
+    </div>
+    <div class="header-text">
+      <h1>Whisk & Wonder</h1>
+      <p>Freshly Baked Magic, Delivered</p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <!-- Left side - empty for now -->
+    <div></div>
+
+    <!-- Centered Links -->
+    <div class="nav-wrapper">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#order">Order Now</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <!-- Right side - Cart -->
+    <div class="cart-section">
+      <a href="#cart">
+        <img src="images/cart.jpg" alt="Cart" height="25px"> Cart
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Banner (Home Section) -->
+  <div class="hero" id="home">
+    <h2>Made with Love. Baked for Joy.</h2>
+  </div>
+
+  <!-- Menu Section -->
+  <section id="menu">
+    <h2>Our Menu</h2>
+    <p>Indulge in our handcrafted cupcakes, cookies, cakes, and more — baked fresh every day with love and care.</p>
+  </section>
+
+  <!-- Order Section -->
+  <section id="order">
+    <h2>Order Now</h2>
+    <p>Place your order online and get your favorite treats delivered straight to your door!</p>
+    <button>View Full Menu</button>
+  </section>
+
+  <!-- Latest Posts Section -->
+  <section class="latest-posts">
+    <h2>My Favourites</h2>
+    <div class="post-grid">
+      <div class="post-card">
+        <img src="https://i.pinimg.com/736x/a6/11/f1/a611f163846d6c60394dccc97b8bbbf1.jpg"  alt="Chocolate Churro French Toast Bites">
+        <p>Chocolate Churro French Toast Bites</p>
+      </div>
+      <div class="post-card">
+        <img src="https://i.pinimg.com/736x/0e/57/23/0e5723786a8d6752f25e268b92398ce1.jpg"  alt="Classic Victoria Sandwich Cake">
+        <p>Classic Victoria Sandwich Cake</p>
+      </div>
+      <div class="post-card">
+        <img src="https://i.pinimg.com/736x/84/9d/77/849d77d76c8d1b007462e731f934774e.jpg"  alt="Microwave Chocolate Pudding Cake">
+        <p>Chocolate Pudding Cake</p>
+      </div>
+      <div class="post-card">
+        <img src="https://i.pinimg.com/736x/54/1e/43/541e4347b37779d800449d29964d74a3.jpg"  alt="Perfect Chocolate Lava Cakes">
+        <p>Perfect Chocolate Lava Cakes</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Have questions or want to place a custom order? Feel free to reach out!</p>
+    <p>Email: hello@whiskandwonder.com</p>
+    <p>Phone: +91 1234 5678</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Whisk & Wonder. All rights reserved.
+  </footer>
+
+</body>
+</html>

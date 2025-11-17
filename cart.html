@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart - Whisk & Wonder</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff8f0;
+      margin: 0;
+      padding: 0;
+      color: #4b2e2e;
+    }
+
+    .cart-container {
+      max-width: 800px;
+      margin: 60px auto;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #6d4c41;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 15px;
+    }
+
+    .cart-item img {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      margin-right: 20px;
+      object-fit: cover;
+    }
+
+    .cart-item-details {
+      flex: 1;
+    }
+
+    .cart-item-details p {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .remove-btn {
+      background: #ff7043;
+      border: none;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .subtotal-section {
+      text-align: right;
+      margin-top: 30px;
+      font-size: 1.2rem;
+      color: #6d4c41;
+    }
+
+    .btn-back {
+      display: block;
+      margin: 30px auto 0;
+      padding: 12px 25px;
+      background: #ffe0b2;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      color: #4b2e2e;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="cart-container">
+    <h1>Your Cart</h1>
+    <div id="cart-items"></div>
+    <div class="subtotal-section">
+      Subtotal: ₹<span id="subtotal">0</span>
+    </div>
+    <button class="btn-back" onclick="window.location.href='index.html'">⬅ Back to Home</button>
+  </div>
+
+  <script src="cart.js"></script>
+</body>
+</html>
